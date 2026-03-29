@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Coins - Recharge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+
+        body { background-color: #f6f7f9; display: flex; justify-content: center; padding: 20px 0; }
+
+        /* Mobile App Container */
+        .app-container { 
+            background-color: #ffffff; 
+            width: 100%; 
+            max-width: 390px; 
+            min-height: 800px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            display: flex; 
+            flex-direction: column; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header { height: 60px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f0f0f0; position: relative; }
+        .header-title { font-size: 17px; font-weight: 500; color: #000; }
+        .back-btn { position: absolute; left: 16px; font-size: 20px; color: #555; cursor: pointer; }
+
+        /* User Profile Area (The Dynamic Part) */
+        .user-section { padding: 24px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f9f9f9; }
+        .avatar-circle { 
+            width: 44px; height: 44px; border-radius: 50%; 
+            background: #000; border: 2px solid #fff; 
+            box-shadow: 0 0 0 1px #eee;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .user-info { display: flex; flex-direction: column; }
+        .display-username { font-size: 16px; font-weight: 600; color: #000; transition: all 0.2s; }
+        .balance-row { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+        .coin-icon { width: 14px; height: 14px; background: #fedc1c; border: 1.5px solid #dfac00; border-radius: 50%; }
+        .balance-text { color: #fbb305; font-weight: 700; font-size: 14px; }
+
+        /* Input Section */
+        .input-section { padding: 16px; }
+        .username-input { 
+            width: 100%; height: 48px; background-color: #f3f4f6; 
+            border: none; border-radius: 8px; padding: 0 16px; 
+            font-size: 15px; color: #1e1e1e; outline: none;
+            transition: background 0.2s;
+        }
+        .username-input:focus { background-color: #eceef1; box-shadow: inset 0 0 0 1px #ddd; }
+
+        /* Discount Banner */
+        .banner { margin: 0 16px; padding: 12px; background: #fef2f2; border: 1px solid #fee2e2; border-radius: 4px; }
+        .banner-text { color: #ef4444; font-size: 12px; line-height: 1.4; }
+
+        /* Grid Items */
+        .grid-section { padding: 16px; }
+        .recharge-label { font-size: 15px; font-weight: 500; margin-bottom: 12px; }
+        .package-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .package-card { 
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; 
+            padding: 20px; text-align: center; cursor: pointer; 
+            transition: all 0.15s;
+        }
+        .package-card:active { transform: scale(0.97); background: #f9fafb; }
+        .package-card.selected { border-color: #fbb305; background: #fffcf0; }
+        
+        .card-coins { font-size: 20px; font-weight: 700; display: block; margin: 4px 0; }
+        .card-price { font-size: 14px; color: #1e1e1e; }
+
+        /* Success Overlay */
+        #success-msg { 
+            display: none; position: absolute; inset: 0; 
+            background: white; z-index: 50; 
+            flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+        }
+        .check-circle { width: 60px; height: 60px; background: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+        .check-circle svg { color: white; width: 30px; height: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="success-msg">
+            <div class="check-circle">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 style="font-weight:700">Sent Successfully!</h2>
+            <p id="confirm-text" style="color:#666; margin-top:8px; text-align:center"></p>
+            <button onclick="location.reload()" style="margin-top:20px; padding:10px 20px; background:#f3f4f6; border:none; border-radius:8px; font-weight:600">Done</button>
+        </div>
+
+        <div class="header">
+            <span class="back-btn">✕</span>
+            <span class="header-title">Get Coins</span>
+        </div>
+
+        <div class="user-section">
+            <div class="avatar-circle">
+                <img id="profile-pic" src="https://api.dicebear.com/7.x/initials/svg?seed=G" alt="Profile">
+            </div>
+            <div class="user-info">
+                <span class="display-username" id="display-name">Garcia14401</span>
+                <div class="balance-row">
+                    <div class="coin-icon"></div>
+                    <span class="balance-text">999,999</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="user-input" class="username-input" placeholder="Enter Username" oninput="updateProfile()">
+        </div>
+
+        <div class="banner">
+            <p class="banner-text">Save up to 31% compared to in-app purchase</p>
+        </div>
+
+        <div class="grid-section">
+            <p class="recharge-label">Recharge:</p>
+            <div class="package-grid">
+                <div class="package-card" onclick="process(70, 0.74)">
+                    <div class="coin-icon" style="margin: 0 auto"></div>
+                    <span class="card-coins">70</span>
+                    <span class="card-price">$0.74</span>
+                </div>
+                <div class="package-card" onclick="process(350, 3.70)">
+                    <div class="coin-icon" style="margin: 0 auto"></div>
+                    <span class="card-coins">350</span>
+                    <span class="card-price">$3.70</span>
+                </div>
+                <div class="package-card" onclick="process(700, 7.40)">
+                    <div class="coin-icon" style="margin: 0 auto"></div>
+                    <span class="card-coins">700</span>
+                    <span class="card-price">$7.40</span>
+                </div>
+                <div class="package-card" onclick="process(1400, 14.80)">
+                    <div class="coin-icon" style="margin: 0 auto"></div>
+                    <span class="card-coins">1,400</span>
+                    <span class="card-price">$14.80</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Function to link input to profile
+        function updateProfile() {
+            const input = document.getElementById('user-input');
+            const display = document.getElementById('display-name');
+            const pfp = document.getElementById('profile-pic');
+            
+            // If user clears the input, go back to default
+            if (input.value.trim() === "") {
+                display.innerText = "Garcia14401";
+                pfp.src = `https://api.dicebear.com/7.x/initials/svg?seed=G`;
+            } else {
+                display.innerText = input.value;
+                // Generates a unique avatar based on the name typed
+                pfp.src = `https://api.dicebear.com/7.x/initials/svg?seed=${input.value}`;
+            }
+        }
+
+        // 2. Function to handle sending coins
+        function process(amount, price) {
+            const user = document.getElementById('display-name').innerText;
+            const successScreen = document.getElementById('success-msg');
+            const confirmText = document.getElementById('confirm-text');
+
+            confirmText.innerText = `${amount} coins sent to ${user}`;
+            
+            // Show the "Sent" screen
+            successScreen.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
